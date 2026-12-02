@@ -23,3 +23,8 @@ desktop.ini
 
 # Pacote gerado
 *.zip
+
+# Cloudflare / OpenNext
+.open-next
+.wrangler
+.dev.vars*

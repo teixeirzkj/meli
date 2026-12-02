@@ -1,0 +1,30 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "meli",
+	"account_id": "e42470d7bddc280efe351e7375c45eca",
+	// Entrada própria: repassa o fetch ao OpenNext e adiciona o handler do cron
+	"main": "cloudflare/worker.ts",
+	"compatibility_date": "2026-11-25",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS",
+		// Igual à Vercel: /offline.html e /prototipos/*.html servidos como estão (sem redirect para a URL sem .html)
+		"html_handling": "none"
+	},
+	"services": [
+		{
+			// Self-reference service binding (OpenNext), precisa ter o mesmo nome do Worker
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "meli"
+		}
+	],
+	// Equivalente ao "crons" do vercel.json (horário UTC, como na Vercel)
+	"triggers": {
+		"crons": ["20 4 * * *"]
+	},
+	"observability": {
+		"enabled": true
+	}
+	// Sem "vars": as variáveis ficam como secrets (wrangler secret bulk)
+}
